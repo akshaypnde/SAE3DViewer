@@ -1,0 +1,3 @@
+/home/akshaypande/Documents/3DViewer/build/CMakeFiles/3DViewer.dir
+/home/akshaypande/Documents/3DViewer/build/CMakeFiles/edit_cache.dir
+/home/akshaypande/Documents/3DViewer/build/CMakeFiles/rebuild_cache.dir

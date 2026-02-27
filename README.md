@@ -29,63 +29,145 @@ sudo apt update
 sudo apt install -y cmake libglfw3-dev libglm-dev libgl1-mesa-dev
 ```
 
+### Windows 10 / 11
+
+Two toolchain options are described below. **MSYS2** is recommended for the
+closest Linux-like workflow; **Visual Studio + vcpkg** is the more
+Windows-native approach.
+
+---
+
+#### Option A – MSYS2 / MinGW-w64 (Recommended)
+
+1. **Install MSYS2**
+   Download and run the installer from <https://www.msys2.org/>.
+
+2. **Open the MINGW64 shell** (search *MSYS2 MINGW64* in the Start menu).
+
+3. **Install dependencies**
+   ```bash
+   pacman -Syu
+   pacman -S mingw-w64-x86_64-toolchain mingw-w64-x86_64-cmake \
+             mingw-w64-x86_64-glfw mingw-w64-x86_64-glm \
+             mingw-w64-x86_64-ninja
+   ```
+
+4. **Build** using Ninja (see *Building* below).
+
+   > **Important:** Always use the *MSYS2 MINGW64* shortcut, not *MSYS2 MSYS*. The prompt must show `MINGW64`. In the MSYS shell, `gcc` and `cmake` will not be found.
+
+5. **Run** from the MinGW64 shell:
+   ```bash
+   cd build
+   ./3DViewer.exe
+   ```
+
+---
+
+#### Option B – Visual Studio 2022 + vcpkg
+
+1. **Install Visual Studio 2022** (Community is free).
+   During setup, select the **Desktop development with C++** workload.
+
+2. **Install vcpkg**
+   ```powershell
+   git clone https://github.com/microsoft/vcpkg.git C:\vcpkg
+   C:\vcpkg\bootstrap-vcpkg.bat
+   ```
+
+3. **Install dependencies**
+   ```powershell
+   C:\vcpkg\vcpkg.exe install glfw3 glm --triplet x64-windows
+   ```
+
+4. **Build** using the vcpkg toolchain (see *Building* below for the extra
+   `-DCMAKE_TOOLCHAIN_FILE` flag).
+
+5. **Run** from PowerShell or Command Prompt — the executable is placed in
+   `build\Release\` or `build\Debug\` depending on the build type:
+   ```powershell
+   cd build\Release
+   .\3DViewer.exe
+   ```
+
+---
+
 ### Building
+
+#### Linux
 ```bash
 mkdir build
 cd build
 cmake ..
-make
+make        # or: cmake --build .
 ```
+
+#### MSYS2 / MinGW64
+```bash
+mkdir build
+cd build
+cmake .. -G Ninja
+cmake --build .
+```
+
+> **Stale cache?** If cmake complains that the generator does not match a previous run, delete the cache and retry:
+> ```bash
+> rm CMakeCache.txt && rm -rf CMakeFiles
+> cmake .. -G Ninja
+> cmake --build .
+> ```
+
+#### Visual Studio / vcpkg (PowerShell)
+```powershell
+mkdir build
+cd build
+cmake .. -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake
+cmake --build . --config Release
+```
+
+> **Note – shaders & resources:** The build system copies `shaders/` and
+> `resources/` next to the executable automatically after every build, so
+> the viewer always finds them regardless of where CMake places the binary.
 
 ## Running the Application
 
-### Quick Start
+### Linux / MSYS2
 
-From the project root directory:
-```bash
-./build/3DViewer
-```
-
-Or if you're in the build directory:
+From the project root:
 ```bash
 cd build
-./3DViewer
+./3DViewer        # Linux
+./3DViewer.exe    # Windows (MSYS2)
 ```
 
-### Complete Setup and Run
+### Visual Studio build
 
-If you haven't built the project yet:
-```bash
-# Navigate to project directory
-cd /path/to/3DViewer
-
-# Build the project
-mkdir -p build
-cd build
-cmake ..
-make
-
-# Run the application
-./3DViewer
+```powershell
+cd build\Release
+.\3DViewer.exe
 ```
 
 ### What to Expect
 
 When you run the application, you should see:
-- A 1280x720 window titled "3D Model Viewer"
-- A rotating textured cube in the center
-- A blue gradient skybox in the background
-- The cube is lit with Phong shading (ambient + diffuse + specular)
+- A 1280x720 window titled "3D Material Viewer"
+- Five objects in a scene: a textured cube, rough/metallic spheres and cubes, and a semi-transparent glass cube
+- A skybox in the background
+- Phong shading with ambient, diffuse, and specular components
 
 **Note:** The mouse cursor will be captured by the window. Use ESC to exit.
 
 ### Troubleshooting
 
 If the application doesn't run:
-- **Black screen**: Ensure OpenGL 3.3+ drivers are installed
-- **Shader errors**: Check that `shaders/` directory was copied to `build/`
-- **Missing textures**: Ensure `resources/` directory was copied to `build/`
-- **Build errors**: Make sure all dependencies are installed (see Installation section)
+- **Black screen**: Ensure OpenGL 3.3+ drivers are installed (update your GPU drivers)
+- **Shader errors**: The build copies `shaders/` automatically; if missing, re-run the build step
+- **Missing textures**: Same as above — re-run the build so `resources/` is copied
+- **Build errors on Linux**: Make sure all dependencies are installed (see *Ubuntu/Debian* section)
+- **Build errors on Windows (MSYS2)**: Ensure you are using the *MINGW64* shell, not the default MSYS shell (the prompt must show `MINGW64`). Use `-G Ninja` as the cmake generator.
+- **`CMakeCache.txt` path mismatch** (e.g. *source does not match the source used to generate cache*): The build directory was configured from a different machine or shell. Delete `build/CMakeCache.txt` and `build/CMakeFiles/`, then re-run cmake.
+- **Build errors on Windows (vcpkg)**: Verify the `-DCMAKE_TOOLCHAIN_FILE` path is correct and that `glfw3` and `glm` were installed for the `x64-windows` triplet
+- **`glfw3Config.cmake` not found (vcpkg)**: Re-run the cmake command with the toolchain flag
 
 ## Controls
 

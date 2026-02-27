@@ -1,3 +1,3 @@
-/home/akshaypande/Documents/3DViewer/build/CMakeFiles/3DViewer.dir
-/home/akshaypande/Documents/3DViewer/build/CMakeFiles/edit_cache.dir
-/home/akshaypande/Documents/3DViewer/build/CMakeFiles/rebuild_cache.dir
+C:/Users/akspa/Documents/Projekte/SAE/3DViewer_v2/3DViewer/build/CMakeFiles/3DViewer.dir
+C:/Users/akspa/Documents/Projekte/SAE/3DViewer_v2/3DViewer/build/CMakeFiles/edit_cache.dir
+C:/Users/akspa/Documents/Projekte/SAE/3DViewer_v2/3DViewer/build/CMakeFiles/rebuild_cache.dir

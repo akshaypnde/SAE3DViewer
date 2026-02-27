@@ -1,0 +1,6 @@
+# ninja log v7
+14	422	7939375940162778	CMakeFiles/3DViewer.dir/src/Camera.cpp.obj	ecfc80ecba614edd
+3	537	7939375940052734	CMakeFiles/3DViewer.dir/src/glad.c.obj	cb9ad74609bd5169
+11	641	7939375940132759	CMakeFiles/3DViewer.dir/src/Shader.cpp.obj	fd7a9ac5414f3877
+7	1092	7939375940092741	CMakeFiles/3DViewer.dir/src/main.cpp.obj	6651b9973dcb50d
+1092	1275	7939375950942761	3DViewer.exe	446edc3a3f9724c5

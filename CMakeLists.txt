@@ -33,6 +33,12 @@ target_link_libraries(${PROJECT_NAME}
     ${CMAKE_DL_LIBS}
 )
 
-# Copy shaders and resources to build directory
-file(COPY ${CMAKE_SOURCE_DIR}/shaders DESTINATION ${CMAKE_BINARY_DIR})
-file(COPY ${CMAKE_SOURCE_DIR}/resources DESTINATION ${CMAKE_BINARY_DIR})
+# Copy shaders and resources next to the executable after each build.
+# Using $<TARGET_FILE_DIR:...> works for both single-config generators
+# (Makefile/Ninja → build/) and MSVC multi-config (build/Release/, build/Debug/).
+add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${CMAKE_SOURCE_DIR}/shaders $<TARGET_FILE_DIR:${PROJECT_NAME}>/shaders
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${CMAKE_SOURCE_DIR}/resources $<TARGET_FILE_DIR:${PROJECT_NAME}>/resources
+)
